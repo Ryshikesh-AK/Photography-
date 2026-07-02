@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "EPHEMERAL STUDIO | Cinematic Narratives",
+  title: "MONOLITH VISUALS | Cinematic Narratives",
   description: "Capturing the silent dialogues between architecture, human form, and landscapes.",
 };
 

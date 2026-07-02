@@ -299,7 +299,7 @@ class Media {
     this.font = font;
     this.createShader();
     this.createMesh();
-    this.createTitle();
+    // this.createTitle();
     this.onResize();
   }
 
@@ -448,10 +448,16 @@ class Media {
       }
     }
     this.scale = this.screen.height / 1500;
-    this.plane.scale.y = (this.viewport.height * (900 * this.scale)) / this.screen.height;
-    this.plane.scale.x = (this.viewport.width * (700 * this.scale)) / this.screen.width;
+    
+    // Check if mobile viewport
+    const isMobile = this.screen.width <= 768;
+    const baseHeight = isMobile ? 450 : 900;
+    const baseWidth = isMobile ? 350 : 700;
+
+    this.plane.scale.y = (this.viewport.height * (baseHeight * this.scale)) / this.screen.height;
+    this.plane.scale.x = (this.viewport.width * (baseWidth * this.scale)) / this.screen.width;
     this.plane.program.uniforms.uPlaneSizes.value = [this.plane.scale.x, this.plane.scale.y];
-    this.padding = 2;
+    this.padding = isMobile ? 1 : 2;
     this.width = this.plane.scale.x + this.padding;
     this.widthTotal = this.width * this.length;
     this.x = this.width * this.index;
@@ -535,7 +541,12 @@ class App {
     });
     this.gl = this.renderer.gl;
     this.gl.clearColor(0, 0, 0, 0);
-    this.container.appendChild(this.renderer.gl.canvas as HTMLCanvasElement);
+    const canvas = this.renderer.gl.canvas as HTMLCanvasElement;
+    canvas.style.transform = 'translate3d(0, 0, 0)';
+    canvas.style.webkitTransform = 'translate3d(0, 0, 0)';
+    canvas.style.backfaceVisibility = 'hidden';
+    canvas.style.webkitBackfaceVisibility = 'hidden';
+    this.container.appendChild(canvas);
   }
 
   createCamera() {
@@ -645,6 +656,11 @@ class App {
       height: this.container.clientHeight
     };
     this.renderer.setSize(this.screen.width, this.screen.height);
+    
+    // Check if mobile viewport
+    const isMobile = this.screen.width <= 768;
+    this.camera.position.z = isMobile ? 25 : 20;
+
     this.camera.perspective({
       aspect: this.screen.width / this.screen.height
     });
@@ -682,9 +698,9 @@ class App {
     window.addEventListener('mousedown', this.boundOnTouchDown);
     window.addEventListener('mousemove', this.boundOnTouchMove);
     window.addEventListener('mouseup', this.boundOnTouchUp);
-    window.addEventListener('touchstart', this.boundOnTouchDown);
-    window.addEventListener('touchmove', this.boundOnTouchMove);
-    window.addEventListener('touchend', this.boundOnTouchUp);
+    window.addEventListener('touchstart', this.boundOnTouchDown, { passive: true });
+    window.addEventListener('touchmove', this.boundOnTouchMove, { passive: true });
+    window.addEventListener('touchend', this.boundOnTouchUp, { passive: true });
 
     this.container?.addEventListener('keydown', this.boundOnKeyDown);
   }

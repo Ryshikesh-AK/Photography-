@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { DynamicFrameLayout } from "@/components/ui/dynamic-frame-layout";
+import CustomCursor from "@/components/CustomCursor";
 
 const demoFrames = [
   {
@@ -73,12 +74,15 @@ const demoFrames = [
 export default function ArchivePage() {
   return (
     <div className="min-h-screen w-screen bg-background text-primary flex flex-col p-6 md:p-12 overflow-x-hidden selection:bg-white selection:text-black">
+      {/* Custom Mouse Cursor */}
+      <CustomCursor />
+      
       {/* Header Area */}
       <header className="max-w-container-max w-full mx-auto flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
           <Link 
             href="/"
-            className="group inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white/50 hover:text-white transition-colors duration-300 mb-6"
+            className="group inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white/50 hover:text-white transition-colors duration-300 mb-6 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" />
             BACK TO PORTFOLIO

@@ -2,15 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useScroll, useTransform, useMotionValueEvent, motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 // ⚠️ FIXED: Now dynamically targeting your single-tense "/image/" directory
-const TOTAL_FRAMES = 120; 
+const TOTAL_FRAMES = 240; 
 const FRAME_PATH = (index: number) => 
-  `/image/frame_${index.toString().padStart(3, "0")}.jpg`; // e.g., /image/frame_001.jpg
+  `/image/ezgif-frame-${index.toString().padStart(3, "0")}.png`;
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const subtitleRef = useRef<HTMLParagraphElement>(null);
   const [images, setImages] = useState<HTMLImageElement[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadingProgress, setLoadingProgress] = useState(0);
@@ -25,13 +33,11 @@ export default function Hero() {
   const frameIndex = useTransform(scrollYProgress, [0, 1], [1, TOTAL_FRAMES]);
 
   // 3. Setup typography transformations for text overlays cleanly at the top level
-  const text1Opacity = useTransform(scrollYProgress, [0, 0.15, 0.25], [1, 1, 0]);
-  const text1Scale = useTransform(scrollYProgress, [0, 0.25], [1, 0.95]);
 
-  const text2Opacity = useTransform(scrollYProgress, [0.35, 0.45, 0.60, 0.70], [0, 1, 1, 0]);
-  const text2Y = useTransform(scrollYProgress, [0.35, 0.45], [40, 0]);
+  const text2Opacity = useTransform(scrollYProgress, [0.18, 0.28, 0.48, 0.62], [0, 1, 1, 0]);
+  const text2Y = useTransform(scrollYProgress, [0.18, 0.28], [40, 0]);
 
-  const text3Opacity = useTransform(scrollYProgress, [0.80, 0.90], [0, 1]);
+  const text3Opacity = useTransform(scrollYProgress, [0.70, 0.82, 0.92, 0.96], [0, 1, 1, 0]);
 
   // 4. Preload all images in memory from the correct "/image/" directory
   useEffect(() => {
@@ -111,22 +117,60 @@ export default function Hero() {
     requestAnimationFrame(() => drawImageToCanvas(latest));
   });
 
+  const canvasOpacity = useTransform(scrollYProgress, [0.85, 0.98], [1, 0]);
+
+  // 8. GSAP ScrollTrigger animation for text overlays
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        [headlineRef.current, subtitleRef.current],
+        {
+          opacity: 0,
+          y: 40,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.3,
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top top",
+            end: "25% top",
+            scrub: 1,
+          },
+        }
+      );
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <div ref={containerRef} className="relative h-[400vh] bg-[#0d0d0d]">
       {/* Fixed Full Screen Canvas Background */}
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden">
-        <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full object-cover" />
+        <motion.canvas 
+          ref={canvasRef} 
+          style={{ opacity: canvasOpacity }}
+          className="absolute top-0 left-0 w-full h-full object-cover" 
+        />
         
         {/* Cinematic Text Overlay 1 */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
-          <motion.div style={{ opacity: text1Opacity, scale: text1Scale }}>
-            <h1 className="font-serif text-5xl md:text-8xl text-white tracking-tight uppercase">
+          <div>
+            <h1 
+              ref={headlineRef} 
+              className="font-serif text-5xl md:text-8xl text-white tracking-tight uppercase"
+            >
               Capturing Space
             </h1>
-            <p className="font-sans text-sm tracking-[0.3em] uppercase text-white/60 mt-4">
+            <p 
+              ref={subtitleRef} 
+              className="font-sans text-sm tracking-[0.3em] uppercase text-white/60 mt-4"
+            >
               Scroll down to begin the visual journey
             </p>
-          </motion.div>
+          </div>
         </div>
 
         {/* Cinematic Text Overlay 2 */}

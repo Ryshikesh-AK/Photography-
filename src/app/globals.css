@@ -1,19 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-background: #131313;
+  --color-background: #000000;
   --color-primary: #ffffff;
   --color-secondary: #c7c6c6;
   --color-outline: #8e9192;
   --color-on-surface-variant: #c4c7c8;
-  --color-surface-container-lowest: #0e0e0e;
+  --color-surface-container-lowest: #000000;
   --color-surface-container: #201f1f;
   --color-on-surface: #e5e2e1;
   --color-secondary-container: #464747;
+  --color-muted-foreground: #8e9192;
+  --color-border: rgba(255, 255, 255, 0.1);
   
-  --font-display: "Playfair Display", serif;
-  --font-sans: "Inter", sans-serif;
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-nav: "Space Grotesk", sans-serif;
   
   --spacing-margin-mobile: 24px;
   --spacing-margin-desktop: 64px;
@@ -22,16 +25,52 @@
   --spacing-container-max: 1440px;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
-  --background: #131313;
+  --background: #000000;
   --foreground: #ffffff;
 }
 
 body {
-  background-color: #131313;
+  background-color: #000000;
   color: #ffffff;
   overflow-x: hidden;
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+p {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--color-on-surface);
+}
+
+.logo-container, .logo, [class*="logo"] {
+  font-family: var(--font-nav);
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.nav-links, nav a, button, .btn {
+  font-family: var(--font-nav);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 /* Hide default cursor on desktop since we build a custom one */
@@ -43,3 +82,4 @@ body {
     cursor: none;
   }
 }
+

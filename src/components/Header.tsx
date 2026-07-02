@@ -6,8 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
   { name: "Work", href: "#work" },
-  { name: "Archives", href: "#archives" },
-  { name: "Journal", href: "#journal" },
+  { name: "Archives", href: "/archive" },
   { name: "About", href: "#about" },
   { name: "Contact", href: "#contact" },
 ];
@@ -22,7 +21,7 @@ export default function Header() {
           className="font-display text-2xl tracking-widest text-primary uppercase" 
           href="#"
         >
-          EPHEMERAL
+          Monolith Visuals
         </a>
         
         {/* Desktop Nav */}

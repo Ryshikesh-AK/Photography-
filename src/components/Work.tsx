@@ -62,7 +62,7 @@ export default function Work() {
               key={idx}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: "-10%" }}
+              viewport={{ once: false, margin: "-10%" }}
               variants={scrollReveal}
               className={`${work.gridClass} group relative overflow-hidden bg-zinc-900 cursor-pointer`}
             >
